@@ -1,3 +1,4 @@
+import { isAxiosError } from "axios";
 import {
   useState,
   type FormEvent,
@@ -85,9 +86,10 @@ const Register = () => {
           registered: true,
         },
       });
-    } catch (error: any) {
+    } catch (caught: unknown) {
+      const error = isAxiosError<{ message?: string; errors?: { message: string }[] }>(caught) ? caught : undefined;
       const validationErrors =
-        error.response?.data?.errors;
+        error?.response?.data?.errors;
 
       if (
         Array.isArray(validationErrors) &&
@@ -104,7 +106,7 @@ const Register = () => {
         );
       } else {
         setError(
-          error.response?.data?.message ||
+          error?.response?.data?.message ||
             "Unable to create account."
         );
       }
