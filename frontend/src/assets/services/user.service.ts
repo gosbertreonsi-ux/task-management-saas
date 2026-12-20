@@ -25,8 +25,10 @@ import type {
 |--------------------------------------------------------------------------
 */
 
+type UserPayload = Omit<User, 'id' | 'role'> & { id: number | string; role?: string | { name?: string } };
+
 const normalizeUser = (
-  user: any
+  user: UserPayload
 ): User => {
   const role =
     typeof user.role === "string"
@@ -62,7 +64,7 @@ export const getUsers =
       response.data;
 
     return users.map(
-      (user: any) =>
+      (user: UserPayload) =>
         normalizeUser(user)
     );
   };
