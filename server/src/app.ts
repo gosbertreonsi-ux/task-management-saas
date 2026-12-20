@@ -34,6 +34,7 @@ import {
 
 
 const app = express();
+app.disable('x-powered-by');
 
 
 /*
@@ -57,7 +58,7 @@ app.use(
  */
 
 app.use(
-  express.json()
+  express.json({ limit: '100kb' })
 );
 
 
