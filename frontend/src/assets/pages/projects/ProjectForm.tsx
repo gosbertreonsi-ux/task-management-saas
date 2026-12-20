@@ -57,15 +57,18 @@ const ProjectForm = ({
     useState(false);
 
   useEffect(() => {
-    setTitle(
-      initialData?.title || ""
-    );
-
-    setDescription(
-      initialData?.description || ""
-    );
-
-    setError("");
+    const timer = setTimeout(() => {
+      setTitle(
+        initialData?.title || ""
+      );
+  
+      setDescription(
+        initialData?.description || ""
+      );
+  
+      setError("");
+    }, 0);
+    return () => clearTimeout(timer);
   }, [initialData]);
 
   const handleSubmit = async (
