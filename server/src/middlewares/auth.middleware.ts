@@ -5,12 +5,13 @@ import {
 } from "express";
 
 import jwt from "jsonwebtoken";
+import prisma from "../config/database";
 
 import { env } from "../config/env";
 
 import type { AuthUser } from "../types/express";
 
-export const authenticate = (
+export const authenticate = async (
   req: Request,
   res: Response,
   next: NextFunction
@@ -48,7 +49,7 @@ export const authenticate = (
       ) as AuthUser;
 
     if (
-      !decoded.id ||
+      !Number.isSafeInteger(decoded.id) || decoded.id <= 0 ||
       !decoded.email ||
       !decoded.role
     ) {
@@ -57,18 +58,17 @@ export const authenticate = (
       });
     }
 
-    req.user = {
-      id: decoded.id,
-      email: decoded.email,
-      role: decoded.role,
-    };
+    const account = await prisma.user.findUnique({
+      where: { id: decoded.id },
+      select: { id: true, email: true, role: true },
+    });
+    if (!account || account.role !== decoded.role || account.email !== decoded.email) {
+      return res.status(401).json({ message: "Invalid or expired token" });
+    }
+    req.user = account;
 
     next();
-  } catch (error) {
-    console.error(
-      "Authentication error:",
-      error
-    );
+  } catch {
 
     return res.status(401).json({
       message:
