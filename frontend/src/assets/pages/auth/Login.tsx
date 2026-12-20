@@ -1,3 +1,4 @@
+import { isAxiosError } from "axios";
 import {
   useState,
   type FormEvent,
@@ -81,9 +82,10 @@ const Login = () => {
       navigate(from, {
         replace: true,
       });
-    } catch (error: any) {
+    } catch (caught: unknown) {
+      const error = isAxiosError<{ message?: string; errors?: { message: string }[] }>(caught) ? caught : undefined;
       setError(
-        error.response?.data?.message ||
+        error?.response?.data?.message ||
           "Unable to login. Please check your credentials."
       );
     } finally {
