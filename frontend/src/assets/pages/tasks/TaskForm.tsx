@@ -85,42 +85,45 @@ const TaskForm = ({
     useState(false);
 
   useEffect(() => {
-    if (!initialData) {
-      setTitle("");
-      setDescription("");
-      setDueDate("");
-      setAssignedToId("");
+    const timer = setTimeout(() => {
+      if (!initialData) {
+        setTitle("");
+        setDescription("");
+        setDueDate("");
+        setAssignedToId("");
+        setError("");
+  
+        return;
+      }
+  
+      setTitle(
+        initialData.title
+      );
+  
+      setDescription(
+        initialData.description
+      );
+  
+      setDueDate(
+        initialData.dueDate
+          ? initialData.dueDate.slice(
+              0,
+              10
+            )
+          : ""
+      );
+  
+      setAssignedToId(
+        initialData.assignedToId
+          ? String(
+              initialData.assignedToId
+            )
+          : ""
+      );
+  
       setError("");
-
-      return;
-    }
-
-    setTitle(
-      initialData.title
-    );
-
-    setDescription(
-      initialData.description
-    );
-
-    setDueDate(
-      initialData.dueDate
-        ? initialData.dueDate.slice(
-            0,
-            10
-          )
-        : ""
-    );
-
-    setAssignedToId(
-      initialData.assignedToId
-        ? String(
-            initialData.assignedToId
-          )
-        : ""
-    );
-
-    setError("");
+    }, 0);
+    return () => clearTimeout(timer);
   }, [initialData]);
 
   const handleSubmit = async (
