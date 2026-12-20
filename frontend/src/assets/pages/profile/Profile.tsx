@@ -51,10 +51,13 @@ const Profile = () => {
     useState("");
 
   useEffect(() => {
-    if (!user) return;
-
-    setName(user.name || "");
-    setEmail(user.email || "");
+    const timer = setTimeout(() => {
+      if (!user) return;
+  
+      setName(user.name || "");
+      setEmail(user.email || "");
+    }, 0);
+    return () => clearTimeout(timer);
   }, [user]);
 
   const handleSubmit = async (
