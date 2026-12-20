@@ -117,7 +117,8 @@ const Dashboard = () => {
   };
 
   useEffect(() => {
-    loadDashboard();
+    const timer = setTimeout(() => { void loadDashboard(); }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const totalProjects =
