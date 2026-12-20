@@ -83,3 +83,45 @@ Start your development environment:
 ```bash
 npm run dev
 ```
+
+## Architecture and system flow
+
+```mermaid
+flowchart LR
+N0["React AuthProvider and routes"] --> N1["Express server"] --> N2["Prisma"] --> N3["PostgreSQL"]
+```
+
+## Actual selected folder structure
+
+```text
+task-management-saas/
+frontend/{src/,public/,package.json,package-lock.json,vite.config.ts}
+frontend/src/App.tsx
+server/{src/,prisma/,dist/,package.json,package-lock.json,prisma.config.ts}
+server/src/server.ts
+saas1.jpg
+saas2.jpg
+saas3.jpg
+saas4.jpg
+saas5.jpg
+README.md
+```
+
+Braces group actual siblings; unexpanded directories and ancillary paths are omitted.
+
+## Engineering audit
+
+Architecture based on entrypoints, manifests and existing database documentation; API integration not verified. Zustand claimed in old README but absent from frontend manifest. Root has no package manifest: install separately in frontend and server. Review JWT authorization, tenant isolation, migrations and tracked dist. Existing screenshots preserved, not independently verified.
+
+## Local installation and verification
+
+Use a compatible maintained Node.js runtime.
+
+```powershell
+# In each frontend and server directory:
+npm.cmd ci
+npm.cmd run build
+npm.cmd run dev
+```
+
+ No verified public URL. Capture genuine screenshots and test primary workflows before release. Source review only; no runtime tests or application code changes.
