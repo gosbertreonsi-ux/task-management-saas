@@ -38,7 +38,7 @@ interface AuthProviderProps {
 */
 
 const normalizeUser = (
-  user: any
+  user: { id: number | string; name: string; email: string; role?: string | { name?: string } }
 ): User => {
   const role =
     typeof user.role === "string"
@@ -165,6 +165,7 @@ export const AuthProvider = ({
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- Context hook is intentionally colocated with its provider.
 export const useAuth = () => {
   const context =
     useContext(
