@@ -1,3 +1,4 @@
+import { isAxiosError } from "axios";
 import {
   useEffect,
   useState,
@@ -51,7 +52,8 @@ const Users = () => {
         await getUsers();
 
       setUsers(data);
-    } catch (err: any) {
+    } catch (caught: unknown) {
+      const err = isAxiosError<{ message?: string; errors?: { message: string }[] }>(caught) ? caught : undefined;
       setError(
         err?.response?.data?.message ||
           "Failed to load users."
@@ -91,7 +93,8 @@ const Users = () => {
             : item
         )
       );
-    } catch (err: any) {
+    } catch (caught: unknown) {
+      const err = isAxiosError<{ message?: string; errors?: { message: string }[] }>(caught) ? caught : undefined;
       setError(
         err?.response?.data?.message ||
           "Failed to update user role."
@@ -137,7 +140,8 @@ const Users = () => {
             item.id !== user.id
         )
       );
-    } catch (err: any) {
+    } catch (caught: unknown) {
+      const err = isAxiosError<{ message?: string; errors?: { message: string }[] }>(caught) ? caught : undefined;
       setError(
         err?.response?.data?.message ||
           "Failed to delete user."
