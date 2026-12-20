@@ -142,22 +142,25 @@ const Tasks = () => {
   // ============================================
 
   useEffect(() => {
-    if (
-      Number.isNaN(
-        numericProjectId
-      ) ||
-      numericProjectId <= 0
-    ) {
-      setError(
-        "Invalid project."
-      );
-
-      setLoading(false);
-
-      return;
-    }
-
-    loadData();
+    const timer = setTimeout(() => {
+      if (
+        Number.isNaN(
+          numericProjectId
+        ) ||
+        numericProjectId <= 0
+      ) {
+        setError(
+          "Invalid project."
+        );
+  
+        setLoading(false);
+  
+        return;
+      }
+  
+      loadData();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [numericProjectId]);
 
   // ============================================
