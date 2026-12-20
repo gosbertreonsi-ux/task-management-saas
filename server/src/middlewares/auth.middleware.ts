@@ -62,10 +62,10 @@ export const authenticate = async (
       where: { id: decoded.id },
       select: { id: true, email: true, role: true },
     });
-    if (!account || account.role !== decoded.role || account.email !== decoded.email) {
+    if (!account || account.role?.name !== decoded.role || account.email !== decoded.email) {
       return res.status(401).json({ message: "Invalid or expired token" });
     }
-    req.user = account;
+    req.user = { id: account.id, email: account.email, role: decoded.role };
 
     next();
   } catch {
