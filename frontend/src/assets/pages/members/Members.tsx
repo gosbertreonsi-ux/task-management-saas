@@ -72,7 +72,8 @@ const Members = () => {
   };
 
   useEffect(() => {
-    loadProjects();
+    const timer = setTimeout(() => { void loadProjects(); }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const getProjectInitials = (
