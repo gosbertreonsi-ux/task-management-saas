@@ -15,15 +15,15 @@ import type {
 */
 
 const unwrapTasks = (
-  data: any
+  data: Task[] | { tasks: Task[] }
 ): Task[] => {
-  return data.tasks ?? data;
+  return Array.isArray(data) ? data : data.tasks;
 };
 
 const unwrapTask = (
-  data: any
+  data: Task | { task: Task }
 ): Task => {
-  return data.task ?? data;
+  return 'task' in data ? data.task : data;
 };
 
 /*
