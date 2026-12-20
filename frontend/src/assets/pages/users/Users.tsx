@@ -62,7 +62,8 @@ const Users = () => {
   };
 
   useEffect(() => {
-    loadUsers();
+    const timer = setTimeout(() => { void loadUsers(); }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleRoleChange = async (
